@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Намайг уучлаарай ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 182, 193, 0.35), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255, 105, 180, 0.25), transparent 30%),
+        linear-gradient(135deg, #1b1028, #3f1d45, #6c2b59);
+      color: white;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-blur {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 15px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 950px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .left {
+      position: relative;
+      min-height: 620px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .slideshow {
+      position: absolute;
+      inset: 0;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.04);
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.12));
+    }
+
+    .photo-label {
+      position: absolute;
+      left: 22px;
+      bottom: 20px;
+      z-index: 3;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .right {
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tiny {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd8e8;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      line-height: 1.05;
+      color: #fff1f6;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+      color: #ffe8f1;
+      font-weight: 600;
+    }
+
+    .message-box {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 18px;
+      line-height: 1.85;
+      color: #fffafc;
+      font-size: 1rem;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .message-box p + p {
+      margin-top: 12px;
+    }
+
+    .highlight {
+      color: #ffd166;
+      font-weight: 600;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #ff4d88, #ff7aa8);
+      color: white;
+      box-shadow: 0 10px 24px rgba(255, 77, 136, 0.35);
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .third {
+      background: linear-gradient(135deg, #ffb347, #ffcc70);
+      color: #502000;
+      box-shadow: 0 10px 24px rgba(255, 179, 71, 0.25);
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .extra-note {
+      margin-top: 20px;
+      color: #ffeef5;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      opacity: 0.95;
+    }
+
+    .sign {
+      margin-top: 24px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: #fff1f6;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: rgba(255,255,255,0.75);
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      z-index: 1;
+      text-shadow: 0 0 10px rgba(255,255,255,0.35);
+    }
+
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .popup.active {
+      display: flex;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.17), rgba(255,255,255,0.10));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+    }
+
+    .popup-card h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #fff0f6;
+    }
+
+    .popup-card p {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      color: #fffafc;
+      margin-bottom: 18px;
+    }
+
+    .close-btn {
+      background: linear-gradient(135deg, #ff5e97, #ff8cb3);
+      color: white;
+      padding: 12px 20px;
+    }
+
+    .music-status {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #ffe2ed;
+      opacity: 0.95;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.28);
+      transition: 0.3s;
+    }
+
+    .dot.active {
+      width: 28px;
+      border-radius: 999px;
+      background: #ffd166;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.9);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-115vh) scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 860px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+
+      .left {
+        min-height: 360px;
+      }
+
+      .right {
+        padding: 26px 20px 30px;
+      }
+
+      h1 {
+        font-size: 3.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2.7rem;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+      }
+
+      .message-box {
+        font-size: 0.95rem;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .popup-card h3 {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blur"></div>
+
+  <div class="container">
+    <div class="card">
+      <div class="left">
+        <div class="slideshow">
+          <div class="slide active" style="background-image: url('photo1.png');"></div>
+          <div class="slide" style="background-image: url('photo2.png');"></div>
+          <div class="slide" style="background-image: url('photo3.png');"></div>
+        </div>
+        <div class="overlay"></div>
+        <div class="photo-label">Хөөрхөн гүнж ❤️</div>
+      </div>
+
+      <div class="right">
+        <div class="tiny">For My Love</div>
+        <h1>Намайг уучлаарай</h1>
+        <h2>Чамайг гомдоосондоо үнэхээр их харамсаж байна...</h2>
+
+        <div class="message-box">
+          <p>
+            Хайрт минь, би чамайг гомдоосон бол
+            <span class="highlight">үнэхээр уучлаарай</span>.
+            Би хийсэн зүйлдээ маш их харамсаж байна.
+          </p>
+          <p>
+            Чи миний хувьд зүгээр нэг хүн биш,
+            харин миний хамгийн нандин, хамгийн хайртай хүн.
+          </p>
+          <p>
+            Би чамайг алдахыг хүсэхгүй байна.
+            Боломж олговол би чамайг улам илүү хайрлаж,
+            улам илүү ойлгож, илүү сайн хүн байхыг хичээнэ.
+          </p>
+        </div>
+
+        <div class="buttons">
+          <button class="primary" onclick="openPopup()">Миний сэтгэл 💌</button>
+          <button class="secondary" onclick="toggleMusic()">Дуу тоглуулах 🎵</button>
+          <button class="third" onclick="releaseHearts()">Зүрх илгээх ❤️</button>
+        </div>
+
+        <div class="music-status" id="musicStatus">Дуу одоогоор зогссон байна.</div>
+
+        <div class="dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+
+        <div class="extra-note">
+          
+        </div>
+
+        <div class="sign">- Чамд хамгийн их хайртай хүнээс</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup" id="popup">
+    <div class="popup-card">
+      <h3>Уучлаарай</h3>
+      <p>
+        Чамайг өвтгөсөн бол зүрх сэтгэлээсээ уучлал хүсэж байна.
+        Би чамайг үнэхээр их хайрладаг.
+        Чи миний амьдралын хамгийн үнэ цэнтэй хүн.
+      </p>
+      <p>
+        Надад дахин нэг боломж өгөөч.
+        Би чамайг аз жаргалтай байлгахын төлөө илүү их хичээнэ. ❤️
+      </p>
+      <button class="close-btn" onclick="closePopup()">Тэврээд уучил 💖</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+    Таны browser audio дэмжихгүй байна.
+  </audio>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const popup = document.getElementById('popup');
+    const music = document.getElementById('bgMusic');
+    const musicStatus = document.getElementById('musicStatus');
+
+    let currentSlide = 0;
+    let isPlaying = false;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }, 3200);
+
+    function openPopup() {
+      popup.classList.add('active');
+    }
+
+    function closePopup() {
+      popup.classList.remove('active');
+    }
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        music.play();
+        isPlaying = true;
+        musicStatus.textContent = "Манай дуу тоглож байна... 🎶";
+      } else {
+        music.pause();
+        isPlaying = false;
+        musicStatus.textContent = "Дуу одоогоор зогссон байна.";
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 18 + 16) + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8500);
+    }
+
+    setInterval(createHeart, 500);
+
+    function releaseHearts() {
+      for (let i = 0; i < 18; i++) {
+        setTimeout(createHeart, i * 120);
+      }
+    }
+
+    popup.addEventListener('click', function(e) {
+      if (e.target === popup) {
+        closePopup();
+      }
+    });
+  </script>
+</body>
+</html>
